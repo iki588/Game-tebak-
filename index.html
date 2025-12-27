@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tebak Hewan '90s</title>
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#222">
+</head>
+<body>
+
+    <div id="game-screen">
+        <div class="ui-bar">
+            <div>LEVEL: <span id="level-display">1</span>/100</div>
+            <div>SCORE: <span id="score">0</span></div>
+            <div>❤️ <span id="lives">3</span></div>
+        </div>
+
+        <div class="game-title">TEBAK HEWAN '90s</div>
+
+        <div class="main-area">
+            <div class="character">🐵</div>
+            <div class="dialog-box" id="question-text">
+                Loading...
+            </div>
+        </div>
+
+        <div class="answer-slots" id="answer-slots">
+            </div>
+
+        <div class="options-area" id="options-container">
+            </div>
+
+        <div id="feedback-msg" class="feedback hidden">BENAR!</div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Register Service Worker untuk Offline
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+            .then(() => console.log("Service Worker Registered!"))
+            .catch(err => console.log("Service Worker Failed", err));
+        }
+    </script>
+</body>
+</html>
